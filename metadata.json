@@ -1,0 +1,6 @@
+{
+  "name": "ATLAS — Global Logistics & Supply Chain Intelligence",
+  "description": "Global movement. Absolute visibility. An enterprise logistics operating platform and geospatial supply chain intelligence suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-main: #F3F6FA;
+  --bg-secondary: #EAEFF5;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --accent-primary: #087F73;
+  --accent-primary-contrast: #FFFFFF;
+  --accent-secondary: #2563EB;
+  --text-primary: #101828;
+  --text-secondary: #475467;
+  --text-muted: #667085;
+  --border-subtle: #DCE3EC;
+  --border-strong: #C4D0DF;
+  --status-success: #16A34A;
+  --status-warning: #D97706;
+  --status-critical: #DC2626;
+  --map-ocean: #E6EEF6;
+  --map-land: #D1DDE9;
+  --map-land-stroke: #B4C4D6;
+  --map-grid: rgba(16, 24, 40, 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --bg-main: #080D14;
+  --bg-secondary: #0E1621;
+  --bg-surface: #101A26;
+  --bg-elevated: #141F2D;
+  --accent-primary: #35E5C3;
+  --accent-primary-contrast: #061317;
+  --accent-secondary: #4D91FF;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border-subtle: #243244;
+  --border-strong: #32455D;
+  --status-success: #22C55E;
+  --status-warning: #F5B942;
+  --status-critical: #EF5350;
+  --map-ocean: #070C13;
+  --map-land: #131F2E;
+  --map-land-stroke: #24364B;
+  --map-grid: rgba(148, 163, 184, 0.07);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono, code, pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle custom scrollbars for high-density operational tables and drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+/* Leaflet map harmonization */
+.leaflet-container {
+  background: var(--map-ocean) !important;
+  font-family: 'Inter', sans-serif !important;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
+.leaflet-tooltip {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: var(--border-subtle) !important;
+}
+
+.leaflet-control-attribution {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-size: 10px !important;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-route-dash {
+  animation: routeDash 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-route-dash,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
