@@ -38,3 +38,7 @@ Sample public tracking numbers on `/track`:
 - `ATL-2026-0004` (Out for Delivery)
 - `ATL-2026-0005` (Exception)
 
+###  Gallery
+<image src="gallery/r1-landing.png" alt="home">
+<image src="gallery/r2-command-center.png" alt="home">
+
